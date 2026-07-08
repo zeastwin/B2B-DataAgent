@@ -1,0 +1,34 @@
+# .NET / Visual Studio 构建产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet 包目录（旧版 Package Restore）
+packages/
+
+# 测试数据 / 大文件目录
+Doc/
+资料/
+
+# 本地数据与日志输出目录（运行期生成）
+AiLog/
+DataAI/
+Data/
+
+# Publish / 发布输出
+publish/
+out/
+
+# Node / 前端依赖
+node_modules/
+*.tsbuildinfo
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+logs/

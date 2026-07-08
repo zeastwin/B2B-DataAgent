@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>选择分析任务</title>
+  <link rel="stylesheet" href="../css/styles.css?v=task-cards-20260706b" />
+  <style>
+    /* 覆盖 standalone 样式，适配嵌入到 WPF 内容区 */
+    html, body, .app {
+      height: 100%;
+      min-width: auto;
+      overflow: hidden;
+    }
+
+    .app {
+      background: #ffffff;
+    }
+
+    body.task-page-booting .app {
+      opacity: 0;
+    }
+
+    body.task-page-ready .app {
+      opacity: 1;
+      transition: opacity 0.08s ease-out;
+    }
+
+    .title-bar,
+    .top-nav,
+    .status-bar,
+    .page-header {
+      display: none;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 0;
+      overflow-y: auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .cards-grid {
+      width: 100%;
+      padding: 0;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body class="task-page-booting">
+  <div class="app">
+    <main class="main-content">
+      <div class="cards-grid">
+        <!-- B2B 单机分析 -->
+        <article class="task-card blue" data-task="b2b-single" data-process-code="B2B" data-mode="SingleMachine" data-title="B2B 单机分析">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge blue">析</div>
+              <div>
+                <h2 class="card-title">B2B 单机分析</h2>
+                <p class="card-subtitle">LG / SM 数据</p>
+              </div>
+            </div>
+            <p class="card-desc">汇总一段时间总体表现，突出近期异常与趋势变化，适用于单台设备的深度分析与异常追踪。</p>
+            <a class="card-link">
+              <span class="link-indicator"></span>
+              配置 LG/SM 数据路径
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#93C5FD" />
+                  <stop offset="100%" stop-color="#60A5FA" />
+                </linearGradient>
+                <linearGradient id="blueLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#60A5FA" />
+                  <stop offset="100%" stop-color="#3B82F6" />
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#3B82F6" flood-opacity="0.12" />
+                </filter>
+              </defs>
+              <g transform="translate(20,20)">
+                <rect x="10" y="45" width="28" height="75" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.9" />
+                <rect x="46" y="70" width="28" height="50" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.7" />
+                <rect x="82" y="55" width="28" height="65" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.85" />
+                <rect x="118" y="85" width="28" height="35" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.55" />
+                <rect x="154" y="40" width="28" height="80" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.95" />
+                <path d="M24 80 Q60 55 96 70 T168 50" fill="none" stroke="url(#blueLineGrad)" stroke-width="4" stroke-linecap="round" />
+                <circle cx="168" cy="50" r="5" fill="#2563EB" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- B2B 多设备对比 -->
+        <article class="task-card green" data-task="b2b-multi" data-process-code="B2B" data-mode="MultiMachineComparison" data-title="B2B 多设备对比">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge green">比</div>
+              <div>
+                <h2 class="card-title">B2B 多设备对比</h2>
+                <p class="card-subtitle">基准 / 对比设备</p>
+              </div>
+            </div>
+            <p class="card-desc">按基准设备和对比设备组织数据，用于后续查看指标差异、分布对比和设备间性能评估。</p>
+            <a class="card-link">
+              <span class="link-indicator"></span>
+              配置基准与对比设备
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6EE7B7" />
+                  <stop offset="100%" stop-color="#34D399" />
+                </linearGradient>
+                <linearGradient id="greenLightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#D1FAE5" />
+                  <stop offset="100%" stop-color="#A7F3D0" />
+                </linearGradient>
+                <filter id="greenShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#10B981" flood-opacity="0.14" />
+                </filter>
+              </defs>
+              <g transform="translate(50,30)">
+                <rect x="0" y="50" width="45" height="60" rx="6" fill="url(#greenLightGrad)" filter="url(#greenShadow)" />
+                <rect x="8" y="58" width="29" height="44" rx="3" fill="url(#greenGrad)" opacity="0.8" />
+                <rect x="70" y="25" width="55" height="85" rx="6" fill="url(#greenLightGrad)" filter="url(#greenShadow)" />
+                <rect x="80" y="38" width="35" height="62" rx="3" fill="url(#greenGrad)" opacity="0.9" />
+                <circle cx="107" cy="48" r="5" fill="#059669" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 点胶工艺分析 -->
+        <article class="task-card purple" data-task="placeholder" data-process-code="DISPENSE" data-mode="SingleMachine" data-title="点胶工艺分析">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge purple">待</div>
+              <div>
+                <h2 class="card-title">点胶工艺分析</h2>
+                <p class="card-subtitle">压力 / 胶量 / 轨迹</p>
+              </div>
+            </div>
+            <p class="card-desc">预留点胶压力、胶量、轨迹和固化数据分析入口，支持多维度工艺质量评估与过程优化。</p>
+            <a class="card-link disabled">
+              <span class="link-indicator"></span>
+              数据结构待接入
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C4B5FD" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+                <filter id="purpleShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#8B5CF6" flood-opacity="0.15" />
+                </filter>
+              </defs>
+              <g transform="translate(70,15)">
+                <rect x="32" y="0" width="36" height="55" rx="4" fill="url(#purpleGrad)" filter="url(#purpleShadow)" />
+                <rect x="42" y="55" width="16" height="28" rx="2" fill="#A78BFA" />
+                <path d="M46 83 L54 83 L50 105 Z" fill="#7C3AED" />
+                <path d="M50 105 Q50 125 35 135" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+                <circle cx="35" cy="135" r="6" fill="#7C3AED" />
+                <rect x="0" y="125" width="100" height="14" rx="4" fill="#EDE9FE" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 视觉检测分析 -->
+        <article class="task-card orange" data-task="placeholder" data-process-code="VISION" data-mode="SingleMachine" data-title="视觉检测分析">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge orange">待</div>
+              <div>
+                <h2 class="card-title">视觉检测分析</h2>
+                <p class="card-subtitle">尺寸 / 缺陷 / 复检</p>
+              </div>
+            </div>
+            <p class="card-desc">预留视觉尺寸、缺陷、复检和图片数据分析入口，支持缺陷类型识别、尺寸测量与复检结果统计。</p>
+            <a class="card-link disabled">
+              <span class="link-indicator"></span>
+              数据结构待接入
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDBA74" />
+                  <stop offset="100%" stop-color="#F97316" />
+                </linearGradient>
+                <linearGradient id="orangeTrackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF7ED" />
+                  <stop offset="100%" stop-color="#FFEDD5" />
+                </linearGradient>
+                <filter id="orangeShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#F97316" flood-opacity="0.14" />
+                </filter>
+              </defs>
+              <g transform="translate(55,25)">
+                <path d="M55 10 A45 45 0 1 1 54.9 10" fill="none" stroke="url(#orangeTrackGrad)" stroke-width="18" stroke-linecap="round" />
+                <path d="M55 10 A45 45 0 1 1 20 30" fill="none" stroke="url(#orangeGrad)" stroke-width="18" stroke-linecap="round" filter="url(#orangeShadow)" />
+                <rect x="38" y="32" width="34" height="34" rx="6" fill="#FFF7ED" stroke="#F97316" stroke-width="2" />
+                <line x1="30" y1="49" x2="80" y2="49" stroke="#F97316" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="55" cy="49" r="5" fill="#F97316" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 其他工艺分析 -->
+        <article class="task-card indigo" data-task="placeholder" data-process-code="FUTURE-1" data-mode="SingleMachine" data-title="其他工艺分析">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge indigo">待</div>
+              <div>
+                <h2 class="card-title">其他工艺分析</h2>
+                <p class="card-subtitle">现场数据结构确认后扩展</p>
+              </div>
+            </div>
+            <p class="card-desc">后续按现场数据结构扩展更多工艺分析能力，满足多场景、多指标的定制化分析需求。</p>
+            <a class="card-link disabled">
+              <span class="link-indicator"></span>
+              数据结构待接入
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A5B4FC" />
+                  <stop offset="100%" stop-color="#6366F1" />
+                </linearGradient>
+                <linearGradient id="indigoLightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E0E7FF" />
+                  <stop offset="100%" stop-color="#C7D2FE" />
+                </linearGradient>
+                <filter id="indigoShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6366F1" flood-opacity="0.13" />
+                </filter>
+              </defs>
+              <g transform="translate(50,25)">
+                <rect x="15" y="25" width="28" height="28" rx="5" fill="url(#indigoLightGrad)" />
+                <rect x="55" y="10" width="34" height="34" rx="5" fill="url(#indigoGrad)" filter="url(#indigoShadow)" />
+                <rect x="100" y="20" width="28" height="28" rx="5" fill="url(#indigoLightGrad)" />
+                <rect x="0" y="65" width="34" height="34" rx="5" fill="url(#indigoGrad)" filter="url(#indigoShadow)" />
+                <rect x="45" y="60" width="28" height="28" rx="5" fill="url(#indigoLightGrad)" />
+                <rect x="88" y="70" width="34" height="34" rx="5" fill="url(#indigoGrad)" filter="url(#indigoShadow)" />
+              </g>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var assetVersion = 'task-cards-20260706b';
+
+      function postWebviewMessage(payload) {
+        if (window.chrome && window.chrome.webview && window.chrome.webview.postMessage) {
+          window.chrome.webview.postMessage(payload);
+        }
+      }
+
+      function postReadyMessage() {
+        postWebviewMessage({ action: 'taskPageReady' });
+      }
+
+      function revealTaskPage() {
+        document.body.classList.remove('task-page-booting');
+        document.body.classList.add('task-page-ready');
+        postReadyMessage();
+      }
+
+      function postTaskMessage(card) {
+        if (!card) return;
+        var payload = {
+          action: 'selectTask',
+          processCode: card.getAttribute('data-process-code') || '',
+          mode: card.getAttribute('data-mode') || 'SingleMachine',
+          title: card.getAttribute('data-title') || ''
+        };
+        postWebviewMessage(payload);
+      }
+
+      function loadScript(src, onload) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = false;
+        script.onload = onload;
+        script.onerror = revealTaskPage;
+        document.head.appendChild(script);
+      }
+
+      function startCardAnimation() {
+        loadScript('../js/three.min.js?v=' + assetVersion, function () {
+          loadScript('../js/card-3d.js?v=' + assetVersion, function () {
+            requestAnimationFrame(revealTaskPage);
+          });
+        });
+      }
+
+      document.querySelectorAll('.task-card').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          postTaskMessage(card);
+        });
+      });
+
+      requestAnimationFrame(function () {
+        setTimeout(startCardAnimation, 0);
+      });
+    })();
+  </script>
+</body>
+</html>

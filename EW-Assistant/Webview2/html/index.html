@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T66-TCT Program Powered By EW AI</title>
+  <link rel="stylesheet" href="../css/styles.css?v=no-overlay-20260704a" />
+</head>
+<body>
+  <div class="app">
+    <!-- 窗口标题栏 -->
+    <header class="title-bar">
+      <div class="title-bar-left">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          <span>EW</span>
+        </div>
+        <span class="app-title">T66-TCT Program Powered By EW AI</span>
+      </div>
+      <div class="window-controls">
+        <button aria-label="最小化">−</button>
+        <button aria-label="最大化">□</button>
+        <button aria-label="关闭" class="close">×</button>
+      </div>
+    </header>
+
+    <!-- 顶部模块导航 -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <div class="module-dropdown">
+          <span class="label">当前模块</span>
+          <span class="value">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            </svg>
+            工艺分析
+          </span>
+          <svg class="caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+
+        <div class="nav-tabs">
+          <a class="nav-tab active">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+            工艺分析
+          </a>
+          <a class="nav-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18" />
+              <path d="M18 17V9M13 17V5M8 17v-3" />
+            </svg>
+            看板
+          </a>
+          <a class="nav-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            状态分析
+          </a>
+          <a class="nav-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            异常诊断
+          </a>
+          <a class="nav-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+            智能体控制
+          </a>
+          <a class="nav-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            设置
+          </a>
+          <a class="nav-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="19" cy="12" r="1" />
+              <circle cx="5" cy="12" r="1" />
+            </svg>
+            更多
+          </a>
+        </div>
+      </div>
+
+      <button class="ai-assistant-btn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="10" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        AI助手
+      </button>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <div class="page-header">
+        <div class="page-title-wrap">
+          <h1>选择分析任务</h1>
+          <p class="page-subtitle">根据当前工艺、设备范围和数据结构进入对应分析流程，选择最适合的分析任务开始探索数据价值。</p>
+        </div>
+        <div class="page-actions">
+          <span class="status-tag">待选择任务</span>
+          <span class="status-tag">未选择</span>
+          <span class="status-tag">参数待配置</span>
+          <button class="btn-primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+            自定义任务
+          </button>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- B2B 单机分析 -->
+        <article class="task-card blue">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge blue">析</div>
+              <div>
+                <h2 class="card-title">B2B 单机分析</h2>
+                <p class="card-subtitle">LG / SM 数据</p>
+              </div>
+            </div>
+            <p class="card-desc">汇总一段时间总体表现，突出近期异常与趋势变化，适用于单台设备的深度分析与异常追踪。</p>
+            <a class="card-link">
+              <span class="link-indicator"></span>
+              配置 LG/SM 数据路径
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#93C5FD" />
+                  <stop offset="100%" stop-color="#60A5FA" />
+                </linearGradient>
+                <linearGradient id="blueLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#60A5FA" />
+                  <stop offset="100%" stop-color="#3B82F6" />
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#3B82F6" flood-opacity="0.12" />
+                </filter>
+              </defs>
+              <g transform="translate(20,20)">
+                <rect x="10" y="45" width="28" height="75" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.9" />
+                <rect x="46" y="70" width="28" height="50" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.7" />
+                <rect x="82" y="55" width="28" height="65" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.85" />
+                <rect x="118" y="85" width="28" height="35" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.55" />
+                <rect x="154" y="40" width="28" height="80" rx="4" fill="url(#blueGrad)" filter="url(#softShadow)" opacity="0.95" />
+                <path d="M24 80 Q60 55 96 70 T168 50" fill="none" stroke="url(#blueLineGrad)" stroke-width="4" stroke-linecap="round" />
+                <circle cx="168" cy="50" r="5" fill="#2563EB" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- B2B 多设备对比 -->
+        <article class="task-card green">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge green">比</div>
+              <div>
+                <h2 class="card-title">B2B 多设备对比</h2>
+                <p class="card-subtitle">基准 / 对比设备</p>
+              </div>
+            </div>
+            <p class="card-desc">按基准设备和对比设备组织数据，用于后续查看指标差异、分布对比和设备间性能评估。</p>
+            <a class="card-link">
+              <span class="link-indicator"></span>
+              配置基准与对比设备
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6EE7B7" />
+                  <stop offset="100%" stop-color="#34D399" />
+                </linearGradient>
+                <linearGradient id="greenLightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#D1FAE5" />
+                  <stop offset="100%" stop-color="#A7F3D0" />
+                </linearGradient>
+                <filter id="greenShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#10B981" flood-opacity="0.14" />
+                </filter>
+              </defs>
+              <g transform="translate(50,30)">
+                <!-- 左侧设备柱状 -->
+                <rect x="0" y="50" width="45" height="60" rx="6" fill="url(#greenLightGrad)" filter="url(#greenShadow)" />
+                <rect x="8" y="58" width="29" height="44" rx="3" fill="url(#greenGrad)" opacity="0.8" />
+                <!-- 右侧设备柱状 -->
+                <rect x="70" y="25" width="55" height="85" rx="6" fill="url(#greenLightGrad)" filter="url(#greenShadow)" />
+                <rect x="80" y="38" width="35" height="62" rx="3" fill="url(#greenGrad)" opacity="0.9" />
+                <!-- 顶部亮点 -->
+                <circle cx="107" cy="48" r="5" fill="#059669" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 点胶工艺分析 -->
+        <article class="task-card purple">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge purple">待</div>
+              <div>
+                <h2 class="card-title">点胶工艺分析</h2>
+                <p class="card-subtitle">压力 / 胶量 / 轨迹</p>
+              </div>
+            </div>
+            <p class="card-desc">预留点胶压力、胶量、轨迹和固化数据分析入口，支持多维度工艺质量评估与过程优化。</p>
+            <a class="card-link disabled">
+              <span class="link-indicator"></span>
+              数据结构待接入
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C4B5FD" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+                <filter id="purpleShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#8B5CF6" flood-opacity="0.15" />
+                </filter>
+              </defs>
+              <g transform="translate(70,15)">
+                <!-- 点胶头主体 -->
+                <rect x="32" y="0" width="36" height="55" rx="4" fill="url(#purpleGrad)" filter="url(#purpleShadow)" />
+                <rect x="42" y="55" width="16" height="28" rx="2" fill="#A78BFA" />
+                <!-- 针头 -->
+                <path d="M46 83 L54 83 L50 105 Z" fill="#7C3AED" />
+                <!-- 胶滴/轨迹 -->
+                <path d="M50 105 Q50 125 35 135" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+                <circle cx="35" cy="135" r="6" fill="#7C3AED" />
+                <!-- 基板 -->
+                <rect x="0" y="125" width="100" height="14" rx="4" fill="#EDE9FE" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 视觉检测分析 -->
+        <article class="task-card orange">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge orange">待</div>
+              <div>
+                <h2 class="card-title">视觉检测分析</h2>
+                <p class="card-subtitle">尺寸 / 缺陷 / 复检</p>
+              </div>
+            </div>
+            <p class="card-desc">预留视觉尺寸、缺陷、复检和图片数据分析入口，支持缺陷类型识别、尺寸测量与复检结果统计。</p>
+            <a class="card-link disabled">
+              <span class="link-indicator"></span>
+              数据结构待接入
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDBA74" />
+                  <stop offset="100%" stop-color="#F97316" />
+                </linearGradient>
+                <linearGradient id="orangeTrackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF7ED" />
+                  <stop offset="100%" stop-color="#FFEDD5" />
+                </linearGradient>
+                <filter id="orangeShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#F97316" flood-opacity="0.14" />
+                </filter>
+              </defs>
+              <g transform="translate(55,25)">
+                <!-- 环形轨道 -->
+                <path d="M55 10 A45 45 0 1 1 54.9 10" fill="none" stroke="url(#orangeTrackGrad)" stroke-width="18" stroke-linecap="round" />
+                <path d="M55 10 A45 45 0 1 1 20 30" fill="none" stroke="url(#orangeGrad)" stroke-width="18" stroke-linecap="round" filter="url(#orangeShadow)" />
+                <!-- 扫描框 -->
+                <rect x="38" y="32" width="34" height="34" rx="6" fill="#FFF7ED" stroke="#F97316" stroke-width="2" />
+                <line x1="30" y1="49" x2="80" y2="49" stroke="#F97316" stroke-width="1.5" stroke-dasharray="4 3" />
+                <!-- 中心点 -->
+                <circle cx="55" cy="49" r="5" fill="#F97316" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 其他工艺分析 -->
+        <article class="task-card indigo">
+          <div class="card-content">
+            <div class="card-header">
+              <div class="icon-badge indigo">待</div>
+              <div>
+                <h2 class="card-title">其他工艺分析</h2>
+                <p class="card-subtitle">现场数据结构确认后扩展</p>
+              </div>
+            </div>
+            <p class="card-desc">后续按现场数据结构扩展更多工艺分析能力，满足多场景、多指标的定制化分析需求。</p>
+            <a class="card-link disabled">
+              <span class="link-indicator"></span>
+              数据结构待接入
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-illustration">
+            <svg viewBox="0 0 220 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A5B4FC" />
+                  <stop offset="100%" stop-color="#6366F1" />
+                </linearGradient>
+                <linearGradient id="indigoLightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E0E7FF" />
+                  <stop offset="100%" stop-color="#C7D2FE" />
+                </linearGradient>
+                <filter id="indigoShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6366F1" flood-opacity="0.13" />
+                </filter>
+              </defs>
+              <g transform="translate(50,25)">
+                <!-- 3x3 浮动方块 -->
+                <rect x="15" y="25" width="28" height="28" rx="5" fill="url(#indigoLightGrad)" />
+                <rect x="55" y="10" width="34" height="34" rx="5" fill="url(#indigoGrad)" filter="url(#indigoShadow)" />
+                <rect x="100" y="20" width="28" height="28" rx="5" fill="url(#indigoLightGrad)" />
+                <rect x="0" y="65" width="34" height="34" rx="5" fill="url(#indigoGrad)" filter="url(#indigoShadow)" />
+                <rect x="45" y="60" width="28" height="28" rx="5" fill="url(#indigoLightGrad)" />
+                <rect x="88" y="70" width="34" height="34" rx="5" fill="url(#indigoGrad)" filter="url(#indigoShadow)" />
+              </g>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- 底部状态栏 -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span class="status-label">运行信息</span>
+        <span class="status-time">18:00:27</span>
+        <span class="status-msg">报表初始化完成。</span>
+      </div>
+      <div class="status-right">
+        <span class="status-label">系统状态</span>
+        <span class="status-value">运行链路待命</span>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/three.min.js"></script>
+  <script src="../js/card-3d.js?v=no-overlay-20260704a"></script>
+</body>
+</html>

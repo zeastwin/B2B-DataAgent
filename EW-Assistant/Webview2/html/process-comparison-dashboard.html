@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B 多设备对比</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-size: 15px;
+      background: #F3F4F6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .dashboard-card {
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-surface {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: #ffffff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform;
+      pointer-events: none;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .dashboard-card:hover .card-surface {
+      background: #FFFFFF;
+      border-color: #D1D5DB;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-illustration {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 0 12px 12px 0;
+      opacity: 0;
+      display: none;
+    }
+
+    .card-illustration canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dashboard-card > .card-header,
+    .dashboard-card > .card-body,
+    .dashboard-card > .headline,
+    .dashboard-card > .sub-headline,
+    .dashboard-card > .machine-grid,
+    .dashboard-card > .two-col,
+    .dashboard-card > .panel,
+    .dashboard-card > .module-insight,
+    .dashboard-card > .data-quality-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 兜底：所有非装饰层直接子元素都提升到 surface/illustration 之上，避免被 3D 背景遮挡 */
+    .dashboard-card > *:not(.card-surface):not(.card-illustration) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex: 0 0 auto;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .icon-badge svg {
+      width: 18px;
+      height: 18px;
+      fill: #2563EB;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      color: #64748B;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .generated-badge {
+      padding: 4px 10px;
+      background: #ECFDF5;
+      border: 1px solid #99F6E4;
+      border-radius: 8px;
+      color: #0F766E;
+      font-size: 12px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .headline {
+      margin-top: 16px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0F766E;
+      line-height: 1.3;
+    }
+
+    .sub-headline {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .machine-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .machine-card {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .machine-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .machine-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .machine-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .machine-path {
+      margin-top: 4px;
+      color: #64748B;
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .role-badge {
+      padding: 4px 8px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      color: #0F766E;
+      font-size: 12px;
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .machine-rate {
+      margin-top: 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .machine-progress {
+      margin-top: 8px;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .machine-progress-bar {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .machine-chips {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 5px 8px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      color: #334155;
+      font-size: 12px;
+    }
+
+    .two-col {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 12px 1fr;
+      gap: 0;
+    }
+
+    .panel {
+      padding: 14px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+
+    .ranking-item,
+    .trend-item,
+    .jump-item {
+      display: grid;
+      align-items: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .ranking-item:hover,
+    .trend-item:hover,
+    .jump-item:hover,
+    .metric-item:hover,
+    .data-quality-item:hover {
+      transform: translateY(-1px);
+    }
+
+    .ranking-item {
+      grid-template-columns: 34px 118px 1fr 76px;
+      gap: 10px;
+    }
+
+    .rank-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ranking-name {
+      font-weight: 600;
+      color: #0F172A;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ranking-delta {
+      margin-top: 3px;
+      color: #64748B;
+      font-size: 12px;
+    }
+
+    .trend-item {
+      grid-template-columns: 80px 104px 1fr 72px;
+      gap: 8px;
+    }
+
+    .trend-date {
+      color: #475569;
+      font-size: 12px;
+    }
+
+    .trend-name {
+      color: #0F172A;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .progress-wrap {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .jump-item {
+      grid-template-columns: 112px 1fr 78px;
+      gap: 10px;
+      padding: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+    }
+
+    .jump-name {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .metric-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric-item {
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.4;
+    }
+
+    .metric-delta {
+      font-size: 14px;
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .metric-machine {
+      margin-top: 6px;
+      color: #64748B;
+      font-size: 12px;
+    }
+
+    .metric-detail {
+      margin-top: 5px;
+      color: #334155;
+      font-size: 12px;
+    }
+
+    .module-insight {
+      margin-top: 12px;
+      padding: 12px;
+      background: #FBFDFF;
+      border: 1px solid #D7E7FF;
+      border-radius: 8px;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .module-insight p { margin: 0 0 8px 0; }
+    .module-insight p:last-child { margin-bottom: 0; }
+    .module-insight ul { margin: 0; padding-left: 20px; }
+    .module-insight li { margin-bottom: 6px; }
+    .module-insight li:last-child { margin-bottom: 0; }
+
+    .data-quality-grid {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .data-quality-item {
+      padding: 10px 12px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      cursor: pointer;
+      max-width: 320px;
+      transition: transform 0.08s ease;
+    }
+
+    .data-quality-message {
+      color: #92400E;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .data-quality-detail {
+      margin-top: 3px;
+      color: #64748B;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 32px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      font-size: 14px;
+    }
+
+    .section-empty {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 64px;
+      height: 6px;
+      background: #DBEAFE;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .spinner::after {
+      content: "";
+      position: absolute;
+      left: -40%;
+      top: 0;
+      width: 40%;
+      height: 100%;
+      background: #2563EB;
+      border-radius: 3px;
+      animation: load 1s infinite linear;
+    }
+
+    @keyframes load {
+      0% { left: -40%; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-card" id="overviewCard">
+    <div class="card-surface"></div>
+    <div class="card-illustration" data-scene="overview"></div>
+    <div class="card-header">
+      <div class="header-left">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24">
+            <path d="M12,3 L14.2,8.2 L20,8.7 L15.6,12.4 L17,18 L12,15 L7,18 L8.4,12.4 L4,8.7 L9.8,8.2 Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">B2B 多设备对比</div>
+          <div class="card-subtitle" id="scopeText">--</div>
+        </div>
+      </div>
+      <div class="generated-badge" id="generatedAtText">--</div>
+    </div>
+    <div class="headline" id="headlineText">--</div>
+    <div class="sub-headline" id="subHeadlineText">等待数据…</div>
+  </div>
+
+  <div class="dashboard-card" id="machinesCard">
+    <div class="card-surface"></div>
+    <div class="card-illustration" data-scene="machines"></div>
+    <div class="card-header">
+      <div class="header-left">
+        <div class="icon-badge" style="background:#ECFDF5; border-color:#A7F3D0;">
+          <svg viewBox="0 0 24 24" style="fill:none; stroke:#10B981; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+        </div>
+        <div class="card-title">设备概览</div>
+      </div>
+    </div>
+    <div class="machine-grid" id="machineGrid">
+      <div class="empty-state">等待数据…</div>
+    </div>
+  </div>
+
+  <div class="dashboard-card">
+    <div class="card-surface"></div>
+    <div class="two-col">
+      <div class="panel" id="rankingPanel">
+        <div class="panel-title">设备对比排行</div>
+        <div id="rankingList">
+          <div class="section-empty">等待数据…</div>
+        </div>
+      </div>
+      <div></div>
+      <div class="panel" id="trendPanel">
+        <div class="panel-title">日期并集趋势</div>
+        <div id="trendList">
+          <div class="section-empty">等待数据…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-card">
+    <div class="card-surface"></div>
+    <div class="two-col">
+      <div class="panel" id="jumpPanel">
+        <div class="panel-title">跳变结构对比</div>
+        <div id="jumpList">
+          <div class="section-empty">等待数据…</div>
+        </div>
+      </div>
+      <div></div>
+      <div class="panel" id="metricPanel">
+        <div class="panel-title">关键指标差异</div>
+        <div class="metric-grid" id="metricGrid">
+          <div class="section-empty">等待数据…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-card" id="insightCard">
+    <div class="card-surface"></div>
+    <div class="card-illustration" data-scene="insight"></div>
+    <div class="card-header">
+      <div class="header-left">
+        <div class="icon-badge" style="background:#EFF6FF; border-color:#BFDBFE;">
+          <svg viewBox="0 0 24 24" style="fill:none; stroke:#2563EB; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div class="card-title">AI 对比洞察</div>
+      </div>
+      <div class="spinner" id="insightSpinner" style="display: none;"></div>
+    </div>
+    <div class="module-insight" id="insightText">AI 分析中…</div>
+    <div class="data-quality-grid" id="dataQualityGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      function post(action, tag) {
+        if (window.chrome && window.chrome.webview && window.chrome.webview.postMessage) {
+          window.chrome.webview.postMessage({ action: action || '', tag: tag || '' });
+        }
+      }
+
+      var comparisonMarkdownConfigured = false;
+      function renderMarkdown(text) {
+        if (text === undefined || text === null || text === '') {
+          text = 'AI 分析中…';
+        }
+        if (typeof marked !== 'undefined' && marked.parse) {
+          if (!comparisonMarkdownConfigured && marked.use) {
+            try {
+              marked.use({
+                tokenizer: {
+                  del: function () { return undefined; }
+                }
+              });
+            } catch (e) {
+              console.warn('marked tokenizer override failed', e);
+            }
+            comparisonMarkdownConfigured = true;
+          }
+          return marked.parse(text, { breaks: true });
+        }
+        return text;
+      }
+
+      function renderMachineCard(item) {
+        var div = document.createElement('div');
+        div.className = 'machine-card';
+        div.style.backgroundColor = item.backgroundColor || '#FFFFFF';
+        div.style.borderColor = item.borderColor || '#E5E7EB';
+        div.dataset.index = item.index;
+        var accent = item.accentColor || '#64748B';
+
+        div.innerHTML =
+          '<div class="machine-header">' +
+            '<div style="min-width:0;">' +
+              '<div class="machine-name">' + (item.machineName || '') + '</div>' +
+              '<div class="machine-path" title="' + (item.rootPathLabel || '') + '">' + (item.rootPathLabel || '') + '</div>' +
+            '</div>' +
+            '<div class="role-badge" style="color:' + accent + ';">' + (item.roleText || '') + '</div>' +
+          '</div>' +
+          '<div class="machine-rate" style="color:' + accent + ';">' + (item.concernRateText || '--') + '</div>' +
+          '<div class="machine-progress">' +
+            '<div class="machine-progress-bar" style="width:' + Math.max(0, Math.min(100, item.concernPercentValue || 0)) + '%; background-color:' + accent + ';"></div>' +
+          '</div>' +
+          '<div class="machine-chips">' +
+            '<div class="chip">' + (item.statusText || '') + '</div>' +
+            '<div class="chip">SN ' + (item.uniqueSnText || '--') + '</div>' +
+            '<div class="chip">' + (item.activeDateText || '--') + '</div>' +
+          '</div>';
+
+        div.addEventListener('click', function (e) {
+          e.stopPropagation();
+          post('openComparisonDashboardItemDetail', 'machine_' + div.dataset.index);
+        });
+
+        return div;
+      }
+
+      function renderRankingItem(item) {
+        var div = document.createElement('div');
+        div.className = 'ranking-item';
+        div.dataset.index = item.index;
+        var accent = item.accentColor || '#64748B';
+
+        div.innerHTML =
+          '<div class="rank-circle" style="background-color:' + accent + ';">' + (item.rankText || '') + '</div>' +
+          '<div style="min-width:0;">' +
+            '<div class="ranking-name" title="' + (item.machineName || '') + '">' + (item.machineName || '') + '</div>' +
+            '<div class="ranking-delta">' + (item.deltaText || '') + '</div>' +
+          '</div>' +
+          '<div class="progress-wrap">' +
+            '<div class="progress-bar" style="width:' + Math.max(0, Math.min(100, item.barValue || 0)) + '%; background-color:' + accent + ';"></div>' +
+          '</div>' +
+          '<div style="text-align:right; font-weight:600; color:#0F172A; font-size:14px;">' + (item.concernRateText || '') + '</div>';
+
+        div.addEventListener('click', function (e) {
+          e.stopPropagation();
+          post('openComparisonDashboardItemDetail', 'ranking_' + div.dataset.index);
+        });
+
+        return div;
+      }
+
+      function renderTrendItem(item) {
+        var div = document.createElement('div');
+        div.className = 'trend-item';
+        div.dataset.index = item.index;
+        var accent = item.accentColor || '#94A3B8';
+        var rateText = item.hasData ? (item.concernRateText || '') : '缺数据';
+
+        div.innerHTML =
+          '<div class="trend-date">' + (item.dateText || '') + '</div>' +
+          '<div class="trend-name" title="' + (item.machineName || '') + '">' + (item.machineName || '') + '</div>' +
+          '<div class="progress-wrap">' +
+            '<div class="progress-bar" style="width:' + (item.hasData ? Math.max(0, Math.min(100, item.concernPercentValue || 0)) : 0) + '%; background-color:' + accent + ';"></div>' +
+          '</div>' +
+          '<div style="text-align:right; color:' + accent + '; font-size:12px; font-weight:600;">' + rateText + '</div>';
+
+        div.addEventListener('click', function (e) {
+          e.stopPropagation();
+          post('openComparisonDashboardItemDetail', 'trend_' + div.dataset.index);
+        });
+
+        return div;
+      }
+
+      function renderJumpItem(item) {
+        var div = document.createElement('div');
+        div.className = 'jump-item';
+        div.dataset.index = item.index;
+        var accent = item.accentColor || '#64748B';
+
+        div.innerHTML =
+          '<div class="jump-name" title="' + (item.machineName || '') + '">' + (item.machineName || '') + '</div>' +
+          '<div class="progress-wrap">' +
+            '<div class="progress-bar" style="width:' + Math.max(0, Math.min(100, item.concernPercentValue || 0)) + '%; background-color:' + accent + ';"></div>' +
+          '</div>' +
+          '<div style="text-align:right; color:' + accent + '; font-weight:600; font-size:14px;">' + (item.concernRateText || '') + '</div>';
+
+        div.addEventListener('click', function (e) {
+          e.stopPropagation();
+          post('openComparisonDashboardItemDetail', 'jump_' + div.dataset.index);
+        });
+
+        return div;
+      }
+
+      function renderMetricItem(item) {
+        var div = document.createElement('div');
+        div.className = 'metric-item';
+        div.dataset.index = item.index;
+        var accent = item.accentColor || '#64748B';
+
+        div.innerHTML =
+          '<div class="metric-header">' +
+            '<div class="metric-title" title="' + (item.metric || '') + '">' + (item.metric || '') + '</div>' +
+            '<div class="metric-delta" style="color:' + accent + ';">' + (item.relativeDeltaText || '') + '</div>' +
+          '</div>' +
+          '<div class="metric-machine">' + (item.machineName || '') + ' · ' + (item.category || '') + '</div>' +
+          '<div class="metric-detail">基准 ' + (item.baselineMedianText || '--') + ' / 对比 ' + (item.compareMedianText || '--') + ' · ' + (item.deltaText || '') + '</div>';
+
+        div.addEventListener('click', function (e) {
+          e.stopPropagation();
+          post('openComparisonDashboardItemDetail', 'metric_' + div.dataset.index);
+        });
+
+        return div;
+      }
+
+      function renderDataQualityItem(item) {
+        var div = document.createElement('div');
+        div.className = 'data-quality-item';
+        div.dataset.index = item.index;
+
+        div.innerHTML =
+          '<div class="data-quality-message">' + (item.message || '') + '</div>' +
+          '<div class="data-quality-detail">' + (item.detail || '') + '</div>';
+
+        div.addEventListener('click', function (e) {
+          e.stopPropagation();
+          post('openComparisonDashboardItemDetail', 'dataquality_' + div.dataset.index);
+        });
+
+        return div;
+      }
+
+      function renderList(container, items, emptyText, renderFn) {
+        if (!container) return;
+        container.innerHTML = '';
+        var list = items || [];
+        if (list.length === 0) {
+          container.innerHTML = '<div class="section-empty">' + emptyText + '</div>';
+        } else {
+          list.forEach(function (item) {
+            container.appendChild(renderFn(item));
+          });
+        }
+      }
+
+      window.updateProcessComparisonDashboard = function (json) {
+        try {
+          var data = typeof json === 'string' ? JSON.parse(json) : (json || {});
+
+          var scopeText = document.getElementById('scopeText');
+          if (scopeText) scopeText.textContent = data.scopeText || '--';
+
+          var generatedAtText = document.getElementById('generatedAtText');
+          if (generatedAtText) generatedAtText.textContent = data.generatedAtText || '--';
+
+          var headlineText = document.getElementById('headlineText');
+          if (headlineText) headlineText.textContent = data.headlineText || '--';
+
+          var subHeadlineText = document.getElementById('subHeadlineText');
+          if (subHeadlineText) subHeadlineText.textContent = data.subHeadlineText || '等待数据…';
+
+          var spinner = document.getElementById('insightSpinner');
+          if (spinner) spinner.style.display = (data.aiInsight && data.aiInsight.isBusy) ? 'block' : 'none';
+
+          var insightText = document.getElementById('insightText');
+          if (insightText) {
+            var aiText = data.aiInsight && data.aiInsight.text ? data.aiInsight.text : 'AI 分析中…';
+            insightText.innerHTML = renderMarkdown(aiText);
+          }
+
+          renderList(document.getElementById('machineGrid'), data.machineItems, '等待数据…', renderMachineCard);
+          renderList(document.getElementById('rankingList'), data.rankingItems, '暂无排行数据。', renderRankingItem);
+          renderList(document.getElementById('trendList'), data.dailyTrendItems, '暂无趋势数据。', renderTrendItem);
+          renderList(document.getElementById('jumpList'), data.jumpItems, '暂无跳变数据。', renderJumpItem);
+          renderList(document.getElementById('metricGrid'), data.metricDifferenceItems, '暂无指标差异。', renderMetricItem);
+
+          var dqContainer = document.getElementById('dataQualityGrid');
+          if (dqContainer) {
+            dqContainer.innerHTML = '';
+            var dqList = data.dataQualityItems || [];
+            if (dqList.length === 0) {
+              dqContainer.style.display = 'none';
+            } else {
+              dqContainer.style.display = 'flex';
+              dqList.forEach(function (item) {
+                dqContainer.appendChild(renderDataQualityItem(item));
+              });
+            }
+          }
+        } catch (e) {
+          console.error('updateProcessComparisonDashboard error', e);
+        }
+      };
+
+      document.getElementById('overviewCard').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'overview');
+      });
+
+      document.getElementById('machinesCard').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'overview');
+      });
+
+      document.getElementById('rankingPanel').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'ranking');
+      });
+
+      document.getElementById('trendPanel').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'trend');
+      });
+
+      document.getElementById('jumpPanel').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'jump');
+      });
+
+      document.getElementById('metricPanel').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'metric');
+      });
+
+      document.getElementById('insightCard').addEventListener('click', function () {
+        post('openComparisonDashboardDetail', 'data_quality');
+      });
+    })();
+  </script>
+  <script src="../js/marked.min.js"></script>
+  <script src="../js/three.min.js"></script>
+  <script src="../js/process-comparison-dashboard-3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+﻿<UserControl x:Class="EW_Assistant.Views.ConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" d:DesignHeight="420" d:DesignWidth="840">
+
+    <!-- 圆角按钮样式 -->
+    <UserControl.Resources>
+        <Style x:Key="RoundPrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinWidth" Value="72"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2563EB"/>
+                                <Setter TargetName="Bd" Property="BorderBrush"  Value="#2563EB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RoundOutlineButton" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinWidth" Value="90"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#3B82F6"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SwitchToggleButton" TargetType="ToggleButton">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Width" Value="96"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="#E5E7EB"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Content" Value="关闭"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd"
+                                CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="12,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3B82F6"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Content" Value="开启"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="WhiteSmoke">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Margin="16,16,16,10" Padding="16" Background="White" CornerRadius="16">
+            <Border.Effect>
+                <DropShadowEffect Color="#1A000000" BlurRadius="18" ShadowDepth="2" Opacity="0.35"/>
+            </Border.Effect>
+
+            <Grid HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- 标题+按钮 -->
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="1"/>
+                    <!-- 分隔线 -->
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="*"/>
+                    <!-- 表单 -->
+                </Grid.RowDefinitions>
+
+                <!-- 顶部：标题 + 操作按钮 -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="程序设置"
+                               VerticalAlignment="Center"
+                               FontSize="16" FontWeight="SemiBold" Foreground="#0B1220"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Content="打开日志文件夹"
+                                Margin="0,0,8,0"
+                                Style="{StaticResource RoundOutlineButton}"
+                                Click="BtnOpenLog_Click"/>
+                        <Button Content="重新读取"
+                                Margin="0,0,8,0"
+                                Style="{StaticResource RoundOutlineButton}"
+                                Click="BtnReload_Click"/>
+                        <Button x:Name="BtnSave"
+                                Content="保存"
+                                Style="{StaticResource RoundPrimaryButton}"
+                                Click="BtnSave_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 分隔线 -->
+                <Border Grid.Row="2" Background="#EEF2F7"/>
+
+                <!-- 表单 -->
+                <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel MaxWidth="1080" HorizontalAlignment="Left">
+                    <Border Margin="0,0,0,14"
+                            Padding="14"
+                            Background="#F8FAFC"
+                            BorderBrush="#E5E7EB"
+                            BorderThickness="1"
+                            CornerRadius="12">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="设置保护："
+                                           VerticalAlignment="Center"
+                                           Foreground="#374151"/>
+                                <StackPanel Grid.Column="1" Orientation="Vertical">
+                                    <TextBlock x:Name="TxtSecurityStatus"
+                                               Foreground="#111827"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Margin="0,4,0,0"
+                                               Foreground="#6B7280"
+                                               FontSize="12"
+                                               Text="启用后，修改配置前需要先输入密码解锁；密码仅保存哈希值，不保存明文。"/>
+                                </StackPanel>
+                                <Button x:Name="BtnLockConfig"
+                                        Grid.Column="2"
+                                        Margin="12,0,0,0"
+                                        Content="锁定"
+                                        Style="{StaticResource RoundOutlineButton}"
+                                        Click="BtnLockConfig_Click"
+                                        Visibility="Collapsed"/>
+                            </Grid>
+
+                            <Grid x:Name="UnlockPanel" Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="解锁密码："
+                                           VerticalAlignment="Center"
+                                           Foreground="#374151"/>
+                                <PasswordBox x:Name="UnlockPasswordBox"
+                                             Grid.Column="1"
+                                             Height="36"
+                                             Padding="10,6"
+                                             FontSize="15"/>
+                                <Button Grid.Column="2"
+                                        Margin="12,0,0,0"
+                                        Content="解锁编辑"
+                                        Style="{StaticResource RoundPrimaryButton}"
+                                        Click="BtnUnlockConfig_Click"/>
+                            </Grid>
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="密码保护："
+                                           VerticalAlignment="Top"
+                                           Foreground="#374151"/>
+                                <StackPanel Grid.Column="1" Orientation="Vertical">
+                                    <CheckBox x:Name="ChkEnableSettingsPasswordProtection"
+                                              Content="启用设置页密码保护"
+                                              VerticalAlignment="Center"
+                                              Checked="ChkEnableSettingsPasswordProtection_Changed"
+                                              Unchecked="ChkEnableSettingsPasswordProtection_Changed"/>
+                                    <TextBlock Margin="0,6,0,0"
+                                               Foreground="#6B7280"
+                                               FontSize="12"
+                                               Text="关闭后保存会移除编辑保护；已启用时，留空新密码表示保持当前密码不变。"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid x:Name="PasswordEditPanel" Margin="0,12,0,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+                                           Text="新密码："
+                                           VerticalAlignment="Center"
+                                           Foreground="#374151"/>
+                                <PasswordBox x:Name="NewSettingsPasswordBox"
+                                             Grid.Row="0"
+                                             Grid.Column="1"
+                                             Height="36"
+                                             Padding="10,6"
+                                             FontSize="15"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0"
+                                           Text="确认密码："
+                                           VerticalAlignment="Center"
+                                           Foreground="#374151"/>
+                                <PasswordBox x:Name="ConfirmSettingsPasswordBox"
+                                             Grid.Row="2"
+                                             Grid.Column="1"
+                                             Height="36"
+                                             Padding="10,6"
+                                             FontSize="15"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                <Grid x:Name="ConfigEditorHost">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- 0 产能日志路径 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 2 AlarmLogPath -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 4 IoMapCsvPath -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 6 MCPServerIP -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 8 MachineCommandBaseUrl -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 10 WorkHttpServerPrefix -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 12 AutoURL -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 14 AutoKey -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 16 ChatKey -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 18 DocumentKey -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 20 Brain / Executor Keys -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 22 ReportKey -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 24 EarlyWarningKey -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 26 清除报警影子模式 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 28 报警文件层级模式 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 30 产能 OK/NG 分表模式 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 32 机台编码 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 34 User -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 36 顶部标题栏 -->
+
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 38 智能体控制模块 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 40 AUTO Windows 推送 -->
+                        <RowDefinition Height="12"/>
+
+                        <RowDefinition Height="Auto"/>
+                        <!-- 42 状态记录表路径 -->
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 产能 CSV 路径 -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="产能 CSV 路径：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="0" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding ProductionLogPath, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 报警 CSV 路径 -->
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="报警 CSV 路径：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="2" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding AlarmLogPath, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- IO 映射 Excel -->
+                    <TextBlock Grid.Row="4" Grid.Column="0"
+                               Text="IO 映射 Excel：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="4" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding IoMapCsvPath, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- MCP Server 地址 -->
+                    <TextBlock Grid.Row="6" Grid.Column="0"
+                               Text="MCP Server 地址：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="6" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding MCPServerIP, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 机台命令网关 -->
+                    <TextBlock Grid.Row="8" Grid.Column="0"
+                               Text="机台命令网关：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Vertical">
+                        <TextBox Height="36" FontSize="15" Padding="10,6"
+                                 Text="{Binding MachineCommandBaseUrl, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="MCP 机台命令使用该地址，例如 http://127.0.0.1:8081。"/>
+                    </StackPanel>
+
+                    <!-- 本地 HTTP 监听地址 -->
+                    <TextBlock Grid.Row="10" Grid.Column="0"
+                               Text="本地 HTTP 监听：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Vertical">
+                        <TextBox Height="36" FontSize="15" Padding="10,6"
+                                 Text="{Binding WorkHttpServerPrefix, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="WorkHttpServer 监听地址，建议保留尾部 /，保存后重启程序生效。"/>
+                    </StackPanel>
+
+                    <!-- URL -->
+                    <TextBlock Grid.Row="12" Grid.Column="0"
+                               Text="API URL：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="12" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding URL, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- AutoKey -->
+                    <TextBlock Grid.Row="14" Grid.Column="0"
+                               Text="Auto API Key：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="14" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding AutoKey, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- ChatKey -->
+                    <TextBlock Grid.Row="16" Grid.Column="0"
+                               Text="Chat API Key：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="16" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding ChatKey, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- DocumentKey -->
+                    <TextBlock Grid.Row="18" Grid.Column="0"
+                               Text="Document API Key：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="18" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding DocumentKey, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- BrainKey / ExecutorKey -->
+                    <TextBlock Grid.Row="20" Grid.Column="0"
+                               Text="智能体 Dify Key：" VerticalAlignment="Top" Foreground="#374151"/>
+                    <StackPanel Grid.Row="20" Grid.Column="1" Orientation="Vertical">
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6B7280"
+                                       Text="Brain Key"/>
+                            <TextBox Grid.Column="1"
+                                     Height="36" FontSize="15" Padding="10,6"
+                                     Text="{Binding BrainKey, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6B7280"
+                                       Text="Executor Key"/>
+                            <TextBox Grid.Column="1"
+                                     Height="36" FontSize="15" Padding="10,6"
+                                     Text="{Binding ExecutorKey, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="本地路由分别使用 Brain Key 和 Executor Key。"/>
+                    </StackPanel>
+
+                    <!-- ReportKey / MachineStateKey / ProcessAnalysisKey -->
+                    <TextBlock Grid.Row="22" Grid.Column="0"
+                               Text="分析类 Dify Key：" VerticalAlignment="Top" Foreground="#374151"/>
+                    <StackPanel Grid.Row="22" Grid.Column="1" Orientation="Vertical">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6B7280"
+                                       Text="Report Key"/>
+                            <TextBox Grid.Column="1"
+                                     Height="36" FontSize="15" Padding="10,6"
+                                     Text="{Binding ReportKey, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6B7280"
+                                       Text="MachineState Key"/>
+                            <TextBox Grid.Column="1"
+                                     Height="36" FontSize="15" Padding="10,6"
+                                     Text="{Binding MachineStateKey, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6B7280"
+                                       Text="ProcessAnalysis Key"/>
+                            <TextBox Grid.Column="1"
+                                     Height="36" FontSize="15" Padding="10,6"
+                                     Text="{Binding ProcessAnalysisKey, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6B7280"
+                                       Text="小结论请求"/>
+                            <StackPanel Grid.Column="1" Orientation="Vertical">
+                                <ComboBox Width="180"
+                                          HorizontalAlignment="Left"
+                                          Height="36"
+                                          FontSize="15"
+                                          Padding="10,5"
+                                          SelectedValuePath="Tag"
+                                          SelectedValue="{Binding ProcessSmallAiRequestMode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                    <ComboBoxItem Content="并行请求" Tag="parallel"/>
+                                    <ComboBoxItem Content="排队请求" Tag="queued"/>
+                                </ComboBox>
+                                <TextBlock Margin="0,6,0,0"
+                                           Foreground="#6B7280"
+                                           FontSize="12"
+                                           Text="并行请求生成更快；排队请求会逐个调用，适合需要降低瞬时并发的环境。"/>
+                                <CheckBox Margin="0,10,0,0"
+                                          Content="完整报告与小结论同时生成"
+                                          IsChecked="{Binding GenerateProcessFullReportInParallel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Margin="0,4,0,0"
+                                           Foreground="#6B7280"
+                                           FontSize="12"
+                                           Text="开启后，工艺看板生成完成即同时触发完整报告，不等待小结论全部结束。"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="状态分析模块使用 MachineState Key；工艺分析模块使用 ProcessAnalysis Key。为空时仍可查看本地数据。"/>
+                    </StackPanel>
+
+                    <!-- EarlyWarningKey -->
+                    <TextBlock Grid.Row="24" Grid.Column="0"
+                               Text="预警 Key：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="24" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding EarlyWarningKey, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 清除报警影子模式 -->
+                    <TextBlock Grid.Row="26" Grid.Column="0"
+                               Text="清除报警影子模式：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <StackPanel Grid.Row="26" Grid.Column="1" Orientation="Vertical">
+                        <ToggleButton HorizontalAlignment="Left"
+                                      Style="{StaticResource SwitchToggleButton}"
+                                      IsChecked="{Binding ClearMachineAlarmsShadowMode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="开启后仅记录 ClearMachineAlarms 调用，不向机台下发真实清除报警命令。"/>
+                    </StackPanel>
+
+                    <!-- 报警文件层级模式 -->
+                    <TextBlock Grid.Row="28" Grid.Column="0"
+                               Text="报警文件层级模式：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <ToggleButton Grid.Row="28" Grid.Column="1"
+                                  HorizontalAlignment="Left"
+                                  Style="{StaticResource SwitchToggleButton}"
+                                  IsChecked="{Binding FlatFileLayout, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 产能 OK/NG 分表模式 -->
+                    <TextBlock Grid.Row="30" Grid.Column="0"
+                               Text="OK/NG 分表模式：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <ToggleButton Grid.Row="30" Grid.Column="1"
+                                  HorizontalAlignment="Left"
+                                  Style="{StaticResource SwitchToggleButton}"
+                                  IsChecked="{Binding UseOkNgSplitTables, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 机台编码 -->
+                    <TextBlock Grid.Row="32" Grid.Column="0"
+                               Text="机台编码：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="32" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding MachineCode, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- User -->
+                    <TextBlock Grid.Row="34" Grid.Column="0"
+                               Text="User：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="34" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding User, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 顶部标题栏 -->
+                    <TextBlock Grid.Row="36" Grid.Column="0"
+                               Text="顶部标题栏：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <TextBox   Grid.Row="36" Grid.Column="1"
+                               Height="36" FontSize="15" Padding="10,6"
+                               Text="{Binding TitleBarText, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- 智能体控制模块 -->
+                    <TextBlock Grid.Row="38" Grid.Column="0"
+                               Text="智能体控制模块：" VerticalAlignment="Center" Foreground="#374151"/>
+                    <StackPanel Grid.Row="38" Grid.Column="1" Orientation="Vertical">
+                        <ToggleButton HorizontalAlignment="Left"
+                                      Style="{StaticResource SwitchToggleButton}"
+                                      IsChecked="{Binding EnableAgentControlModule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="关闭后会隐藏顶部模块栏“智能体控制”入口，并停止本地 UI 自动化与粗识别图像联调入口。"/>
+                    </StackPanel>
+
+                    <!-- AUTO Windows 推送 -->
+                    <TextBlock Grid.Row="40" Grid.Column="0"
+                               Text="AUTO Windows 推送："
+                               VerticalAlignment="Center" Foreground="#374151"/>
+                    <StackPanel Grid.Row="40" Grid.Column="1" Orientation="Vertical">
+                        <ToggleButton HorizontalAlignment="Left"
+                                      Style="{StaticResource SwitchToggleButton}"
+                                      IsChecked="{Binding EnableAutoWindowsNotification, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="AUTO 触发后通过 Windows 通知提醒，点击可直接打开应用并切到异常诊断页面。"/>
+                    </StackPanel>
+
+                    <!-- 状态记录表路径 -->
+                    <TextBlock Grid.Row="42" Grid.Column="0"
+                               Text="状态记录路径："
+                               VerticalAlignment="Center" Foreground="#374151"/>
+                    <StackPanel Grid.Row="42" Grid.Column="1" Orientation="Vertical">
+                        <TextBox Height="36" FontSize="15" Padding="10,6"
+                                 Text="{Binding MachineStateLogPath, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#6B7280"
+                                   FontSize="12"
+                                   Text="报表生成时按日期读取 yyyy-MM-dd-状态记录表.csv，并纳入运行/空闲/LINEDOWN 分析。"/>
+                    </StackPanel>
+
+                </Grid>
+                </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

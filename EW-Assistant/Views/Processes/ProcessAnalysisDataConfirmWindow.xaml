@@ -1,0 +1,581 @@
+<Window x:Class="EW_Assistant.Views.Processes.ProcessAnalysisDataConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:processes="clr-namespace:EW_Assistant.Views.Processes"
+        Title="确认数据路径"
+        Width="1040"
+        Height="760"
+        MinWidth="920"
+        MinHeight="640"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="{StaticResource AppFontFamily}"
+        FontSize="15"
+        Loaded="Window_Loaded">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome ResizeBorderThickness="6"
+                            CaptionHeight="0"
+                            GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="DialogShellStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FBFCFE"/>
+            <Setter Property="BorderBrush" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#0F172A"
+                                      BlurRadius="38"
+                                      ShadowDepth="0"
+                                      Opacity="0.22"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PanelBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DDE5EE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#1F2A44"
+                                      BlurRadius="18"
+                                      ShadowDepth="0"
+                                      Opacity="0.08"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinWidth" Value="96"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2563EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="OutlineButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+        </Style>
+
+        <DataTemplate x:Key="KeyFactorOptionTemplate" DataType="{x:Type processes:ProcessKeyFactorOption}">
+            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      VerticalContentAlignment="Center"
+                      Padding="4,2"
+                      Margin="0,4,16,4"
+                      Foreground="#0F172A"
+                      FontSize="14">
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+            </CheckBox>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid x:Name="RootPanel"
+          Margin="22"
+          Opacity="0">
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="RootTranslate" Y="12"/>
+        </Grid.RenderTransform>
+        <Border Style="{StaticResource DialogShellStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Style="{StaticResource PanelBorderStyle}"
+                MouseLeftButtonDown="DialogHeader_MouseLeftButtonDown">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="{Binding WindowHeading}"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#0F172A"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="0,0,14,0">
+                    <Border Padding="10,4"
+                            Background="#EFF6FF"
+                            BorderBrush="#BFDBFE"
+                            BorderThickness="1"
+                            CornerRadius="12">
+                        <TextBlock Text="{Binding ProcessName}"
+                                   Foreground="#1D4ED8"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+                    </Border>
+                    <Border Margin="8,0,0,0"
+                            Padding="10,4"
+                            Background="#ECFDF5"
+                            BorderBrush="#BBF7D0"
+                            BorderThickness="1"
+                            CornerRadius="12">
+                        <TextBlock Text="{Binding ModeName}"
+                                   Foreground="#047857"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+                    </Border>
+                </StackPanel>
+
+                <Button Grid.Column="2"
+                        Content="×"
+                        Style="{StaticResource BorderlessCloseButtonStyle}"
+                        Click="CloseWindowButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <StackPanel x:Name="SingleMachinePanel">
+                        <TextBlock Text="单机数据路径"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="#111827"/>
+
+                        <Border x:Name="B2BOptionsPanel"
+                                Margin="0,16,0,0"
+                                Padding="16"
+                                Background="#F8FAFC"
+                                BorderBrush="#DBEAFE"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0"
+                                           Text="分析参数"
+                                           FontWeight="SemiBold"
+                                           Foreground="#0F172A"/>
+
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="数据类型"
+                                               VerticalAlignment="Center"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <RadioButton x:Name="LgVariantRadio"
+                                                     Content="LG"
+                                                     GroupName="B2BVariant"
+                                                     Margin="0,0,16,0"
+                                                     IsChecked="True"/>
+                                        <RadioButton x:Name="SmVariantRadio"
+                                                     Content="SM"
+                                                     GroupName="B2BVariant"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Grid.Row="4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="分析范围"
+                                               VerticalAlignment="Center"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <Grid Grid.Column="1">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="DateRangeModeRadio"
+                                                         Content="按日期范围"
+                                                         GroupName="B2BRangeMode"
+                                                         Margin="0,0,18,0"
+                                                         IsChecked="True"
+                                                         Checked="RangeModeRadio_Checked"/>
+                                            <RadioButton x:Name="FullRangeModeRadio"
+                                                         Content="全量分析"
+                                                         GroupName="B2BRangeMode"
+                                                         Checked="RangeModeRadio_Checked"/>
+                                        </StackPanel>
+                                        <Grid x:Name="DateRangePanel" Grid.Row="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="开始日期" Style="{StaticResource FieldLabelStyle}"/>
+                                                <DatePicker x:Name="StartDatePicker" Height="32"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="结束日期" Style="{StaticResource FieldLabelStyle}"/>
+                                                <DatePicker x:Name="EndDatePicker" Height="32"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="KeyFactorsPanel"
+                                Margin="0,16,0,0"
+                                Padding="16"
+                                Background="#F8FAFC"
+                                BorderBrush="#DBEAFE"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="关键因子"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#0F172A"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Text="（可多选）"
+                                                   Margin="6,0,0,0"
+                                                   Foreground="#64748B"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Content="全选"
+                                            Margin="0,0,8,0"
+                                            Style="{StaticResource OutlineButtonStyle}"
+                                            Height="28"
+                                            Padding="10,0"
+                                            Click="SelectAllFactors_Click"/>
+                                    <Button Grid.Column="2"
+                                            Content="取消全选"
+                                            Style="{StaticResource OutlineButtonStyle}"
+                                            Height="28"
+                                            Padding="10,0"
+                                            Click="SelectNoneFactors_Click"/>
+                                </Grid>
+
+                                <ItemsControl Grid.Row="2"
+                                              ItemsSource="{Binding KeyFactorOptions}"
+                                              ItemTemplate="{StaticResource KeyFactorOptionTemplate}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </Grid>
+                        </Border>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="104"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="LG 日期结构根目录" Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBox Height="36"
+                                             VerticalContentAlignment="Center"
+                                             Text="{Binding SelectedConfig.LgDataRootPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Content="选择"
+                                        Margin="8,23,0,0"
+                                        VerticalAlignment="Top"
+                                        Style="{StaticResource OutlineButtonStyle}"
+                                        Click="BrowseLgDataRoot_Click"/>
+                            </Grid>
+
+                            <Grid Grid.Column="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="104"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="SM 日期结构根目录" Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBox Height="36"
+                                             VerticalContentAlignment="Center"
+                                             Text="{Binding SelectedConfig.SmDataRootPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Content="选择"
+                                        Margin="8,23,0,0"
+                                        VerticalAlignment="Top"
+                                        Style="{StaticResource OutlineButtonStyle}"
+                                        Click="BrowseSmDataRoot_Click"/>
+                            </Grid>
+                        </Grid>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="日期目录格式/模板" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox Height="36"
+                                         VerticalContentAlignment="Center"
+                                         Text="{Binding SelectedConfig.DateDirectoryPattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="出站数据相对路径" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox Height="36"
+                                         VerticalContentAlignment="Center"
+                                         Text="{Binding SelectedConfig.OutputDataRelativePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,16,0,0">
+                            <TextBlock Text="压力曲线数据相对路径" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox Height="36"
+                                     VerticalContentAlignment="Center"
+                                     Text="{Binding SelectedConfig.PressureCurveDataRelativePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+	                    <StackPanel x:Name="MultiMachinePanel" Visibility="Collapsed">
+	                        <TextBlock Text="多设备对比路径"
+	                                   FontSize="17"
+	                                   FontWeight="SemiBold"
+	                                   Foreground="#111827"/>
+
+	                        <Border Margin="0,16,0,0"
+	                                Padding="16"
+	                                Background="#F8FAFC"
+	                                BorderBrush="#CCFBF1"
+	                                BorderThickness="1"
+	                                CornerRadius="8">
+	                            <Grid>
+	                                <Grid.RowDefinitions>
+	                                    <RowDefinition Height="Auto"/>
+	                                    <RowDefinition Height="12"/>
+	                                    <RowDefinition Height="Auto"/>
+	                                </Grid.RowDefinitions>
+	                                <TextBlock Text="分析范围"
+	                                           FontWeight="SemiBold"
+	                                           Foreground="#0F172A"/>
+	                                <Grid Grid.Row="2">
+	                                    <Grid.ColumnDefinitions>
+	                                        <ColumnDefinition Width="160"/>
+	                                        <ColumnDefinition Width="*"/>
+	                                    </Grid.ColumnDefinitions>
+	                                    <TextBlock Text="日期范围"
+	                                               VerticalAlignment="Center"
+	                                               Style="{StaticResource FieldLabelStyle}"/>
+	                                    <Grid Grid.Column="1">
+	                                        <Grid.RowDefinitions>
+	                                            <RowDefinition Height="Auto"/>
+	                                            <RowDefinition Height="10"/>
+	                                            <RowDefinition Height="Auto"/>
+	                                        </Grid.RowDefinitions>
+	                                        <StackPanel Orientation="Horizontal">
+	                                            <RadioButton x:Name="MultiDateRangeModeRadio"
+	                                                         Content="按日期范围"
+	                                                         GroupName="B2BMultiRangeMode"
+	                                                         Margin="0,0,18,0"
+	                                                         IsChecked="True"
+	                                                         Checked="RangeModeRadio_Checked"/>
+	                                            <RadioButton x:Name="MultiFullRangeModeRadio"
+	                                                         Content="全量分析"
+	                                                         GroupName="B2BMultiRangeMode"
+	                                                         Checked="RangeModeRadio_Checked"/>
+	                                        </StackPanel>
+	                                        <Grid x:Name="MultiDateRangePanel" Grid.Row="2">
+	                                            <Grid.ColumnDefinitions>
+	                                                <ColumnDefinition Width="*"/>
+	                                                <ColumnDefinition Width="12"/>
+	                                                <ColumnDefinition Width="*"/>
+	                                            </Grid.ColumnDefinitions>
+	                                            <StackPanel>
+	                                                <TextBlock Text="开始日期" Style="{StaticResource FieldLabelStyle}"/>
+	                                                <DatePicker x:Name="MultiStartDatePicker" Height="32"/>
+	                                            </StackPanel>
+	                                            <StackPanel Grid.Column="2">
+	                                                <TextBlock Text="结束日期" Style="{StaticResource FieldLabelStyle}"/>
+	                                                <DatePicker x:Name="MultiEndDatePicker" Height="32"/>
+	                                            </StackPanel>
+	                                        </Grid>
+	                                    </Grid>
+	                                </Grid>
+	                            </Grid>
+	                        </Border>
+
+	                        <Grid Margin="0,16,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="118"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="104"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="基准机台"
+                                           VerticalAlignment="Center"
+                                           Foreground="#0F172A"
+                                           FontWeight="SemiBold"/>
+	                                <TextBox x:Name="BaseMachineRootBox"
+	                                         Grid.Column="1"
+	                                         Height="36"
+	                                         VerticalContentAlignment="Center"
+	                                         Text="{Binding SelectedConfig.ComparisonBaseMachineRootPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Grid.Column="2"
+                                        Content="选择"
+                                        Margin="8,0,0,0"
+                                        Style="{StaticResource OutlineButtonStyle}"
+                                        Click="BrowseBaseMachineRoot_Click"/>
+                            </Grid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="118"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="104"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="对比机台 A"
+                                           VerticalAlignment="Center"
+                                           Foreground="#0F172A"
+                                           FontWeight="SemiBold"/>
+	                                <TextBox x:Name="CompareMachineARootBox"
+	                                         Grid.Column="1"
+	                                         Height="36"
+	                                         VerticalContentAlignment="Center"
+	                                         Text="{Binding SelectedConfig.ComparisonMachineARootPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Grid.Column="2"
+                                        Content="选择"
+                                        Margin="8,0,0,0"
+                                        Style="{StaticResource OutlineButtonStyle}"
+                                        Click="BrowseCompareMachineA_Click"/>
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="118"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="104"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="对比机台 B"
+                                           VerticalAlignment="Center"
+                                           Foreground="#0F172A"
+                                           FontWeight="SemiBold"/>
+	                                <TextBox x:Name="CompareMachineBRootBox"
+	                                         Grid.Column="1"
+	                                         Height="36"
+	                                         VerticalContentAlignment="Center"
+	                                         Text="{Binding SelectedConfig.ComparisonMachineBRootPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Grid.Column="2"
+                                        Content="选择"
+                                        Margin="8,0,0,0"
+                                        Style="{StaticResource OutlineButtonStyle}"
+                                        Click="BrowseCompareMachineB_Click"/>
+                            </Grid>
+                        </Grid>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="日期目录格式/模板" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox x:Name="MultiDatePatternBox"
+                                         Height="36"
+                                         VerticalContentAlignment="Center"
+                                         Text="{Binding SelectedConfig.DateDirectoryPattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="出站数据相对路径" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox x:Name="MultiOutputRelativePathBox"
+                                         Height="36"
+                                         VerticalContentAlignment="Center"
+                                         Text="{Binding SelectedConfig.OutputDataRelativePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,14,0,0">
+                            <TextBlock Text="压力曲线数据相对路径" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox x:Name="MultiPressureRelativePathBox"
+                                     Height="36"
+                                     VerticalContentAlignment="Center"
+                                     Text="{Binding SelectedConfig.PressureCurveDataRelativePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+                <DockPanel Grid.Row="4" LastChildFill="False">
+                    <Button Content="取消"
+                            DockPanel.Dock="Right"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource OutlineButtonStyle}"
+                            Click="Cancel_Click"/>
+                    <Button Content="确认"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Click="Confirm_Click"/>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
